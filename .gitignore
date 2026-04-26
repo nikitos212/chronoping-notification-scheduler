@@ -1,0 +1,22 @@
+.gradle
+.gradle-home
+build
+out
+!gradle/wrapper/gradle-wrapper.jar
+.codex
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Logs ###
+*.log
