@@ -1,0 +1,15 @@
+spring:
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+app:
+  scheduler:
+    enabled: false
+    fixed-delay-ms: 30000
+    batch-size: 50
+  notification:
+    default-max-retries: 3

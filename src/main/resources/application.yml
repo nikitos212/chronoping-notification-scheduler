@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: chronoping
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/chronoping_db}
+    username: ${SPRING_DATASOURCE_USERNAME:chronoping}
+    password: ${SPRING_DATASOURCE_PASSWORD:chronoping}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+
+app:
+  scheduler:
+    enabled: ${APP_SCHEDULER_ENABLED:true}
+    fixed-delay-ms: ${APP_SCHEDULER_FIXED_DELAY_MS:30000}
+    batch-size: ${APP_SCHEDULER_BATCH_SIZE:50}
+  notification:
+    default-max-retries: ${APP_NOTIFICATION_DEFAULT_MAX_RETRIES:3}
+
+server:
+  port: 8080
