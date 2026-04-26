@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: chronoping-postgres
+    environment:
+      POSTGRES_DB: chronoping_db
+      POSTGRES_USER: chronoping
+      POSTGRES_PASSWORD: chronoping
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chronoping -d chronoping_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chronoping-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/chronoping_db
+      SPRING_DATASOURCE_USERNAME: chronoping
+      SPRING_DATASOURCE_PASSWORD: chronoping
+      APP_SCHEDULER_ENABLED: "true"
+      APP_SCHEDULER_FIXED_DELAY_MS: "30000"
+      APP_SCHEDULER_BATCH_SIZE: "50"
+      APP_NOTIFICATION_DEFAULT_MAX_RETRIES: "3"
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:
